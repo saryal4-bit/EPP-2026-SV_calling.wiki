@@ -41,11 +41,11 @@ test3_option1/
 
 ## Step 1: Quality Control (Fastplong)
 
-Already completed and in lab reusing those trimmed files. 
-
-Files that I have in the directory /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/01_fastplong
+Already completed and in lab reusing those trimmed files. Copying the files from lab folder to test3 folder ```/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/01_fastplong```
 
 ```bash
+
+cp /lustre/isaac24/proj/UTK0505/saryal4/module3/01_fastplong /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3
 01_fastplong
 │   ├── AppSpring2.trimmed.fq.gz
 │   ├── AppSpring2.trimmed.html
@@ -55,14 +55,43 @@ Files that I have in the directory /lustre/isaac24/proj/UTK0505/saryal4/module3/
 │   ├── fastplong.qsh
 │   └── slurm-6583456.out
 ```
+Slurm script that we used to trim the reads in lab
+```bash
+#!/bin/bash
+#SBATCH --job-name fastplong
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=saryal4@vols.utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate svs
+
+# Run fastplong on each of two sequence sets
+fastplong \
+  --in /lustre/isaac24/proj/UTK0505/module3_data/AppSpring2.fq.gz \
+  --out AppSpring2.trimmed.fq.gz \
+  --html AppSpring2.trimmed.html \
+  --thread 10
+fastplong \
+  --in /lustre/isaac24/proj/UTK0505/module3_data/CherBrave3.fq.gz \
+  --out CherBrave3.trimmed.fq.gz \
+  --html CherBrave3.trimmed.html \
+  --thread 10
+
+```
 
 ## Step 2: Mapping with Minimap2 using full reference genome
-
-In this case I used the full genome from reference directory to map the reads.
+The trimmed sequences were used to map against full reference genome using minimap2.
 ### Commands
 Making directories
 ```bash
-cd 02_minimap2
+cd /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/02_minimap2
 nano minimap2_full
 ```
 sbatch file for slurm
@@ -108,7 +137,7 @@ do
 done
 
 ```
-Mapping Statistics for CherBrave3
+Mapping Statistics for CherBrave3 obtained from file ```/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/02_minimap2/CherBrave3.stats.txt```
 
 | Metric | Value |
 |---|---|
@@ -130,7 +159,7 @@ Mapping Statistics for CherBrave3
 | Chr9 mean MAPQ | 52.7 |
 | Genome-wide mean depth | about 26x (24.7x to 28.4x per chromosome) |
 
-Coverage Statistics
+Coverage Statistics for CherBrave3 obtained from file ```/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/02_minimap2/CherBrave3.coverage.txt```
 
 | Chr | Start | End (bp) | Reads (alignments) | Covered bases | Coverage (%) | Mean depth | Mean base Q | Mean MAPQ |
 |---|---|---|---|---|---|---|---|---|
@@ -148,12 +177,13 @@ Coverage Statistics
 
 ## Step 3: Calling structural variants with cuteSV.
 
+Used cuteSV in the bam file obtained from the previous step to call the structural variants.
 ### Commands
 ```bash
+cd /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/03_cutesv
 nano cutesv.qsh
 ```
 ```bash
-
 #!/bin/bash
 #SBATCH --job-name cutesv
 #SBATCH --nodes=1
@@ -195,14 +225,14 @@ do
 done
 ```
 
-
 ## Step 4: Statistics on VCF
 ### Commands
+Statistics from variant calling file from previous step was obtained using SURVIVOR
 
 ```bash
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.survivor.stats.txt
 ```
-File: `<VCF_DIR>/CherBrave3.vcf.survivor.stats.txt`
+Following summary statistics on Structural variants were obatined after running above code.
 
 | Total  | DEL    | DUP | INS    | INV | TRA   |
 | ------ | ------ | --- | ------ | --- | ----- |
@@ -217,6 +247,8 @@ File: `<VCF_DIR>/CherBrave3.vcf.survivor.stats.txt`
 | DUP     | 174    | 0.2%       |
 | **Total** | **77,886** | **100%** |
 
+Following statistics on Structural variants size distribution were obatined from ```/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/03_cutesv/CherBrave3.vcf.survivor.stats.txt```
+
 SV size distribution
 
 | SV size       | DEL    | DUP | INV | INS    | TRA   | Total  |
@@ -228,6 +260,7 @@ SV size distribution
 | 10000+ bp     | 1,779  | 87  | 134 | 144    | 0     | 2,144  |
 | **Total**     | **41,156** | **174** | **334** | **33,394** | **2,828** | **77,886** |
 
+Following statistics on Structural variants were obatined from ```/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/03_cutesv/CherBrave3.vcf.survivor.stats.txt_CHR```
 SV counts per chromosome
 
 | Chr   | DEL    | DUP | INV | INS    | TRA   | Total  |
@@ -245,9 +278,11 @@ SV counts per chromosome
 | Chr11 | 4,771  | 27  | 35  | 4,064  | 0     | 8,897  |
 | **Total** | **41,156** | **174** | **334** | **33,394** | **2,828** | **77,886** |
 
-## Statistics from lab, Chromosome 9
 
-Mapping Statistics for CherBrave3 (lab, chr9 only)
+## Statistics from chromosome 9 results from lab
+To compare the statistics from chromosome 9 results from lab and results from whole-genome, first i am listing following stats from files which were generated during lab. 
+
+Mapping Statistics for CherBrave3 (chromosome 9) from file ```/lustre/isaac24/proj/UTK0505/saryal4/module3/02_minimap2/CherBrave3.stats.txt```
 
 | Metric                   | Value                                     |
 | ------------------------ | ----------------------------------------- |
@@ -269,12 +304,17 @@ Mapping Statistics for CherBrave3 (lab, chr9 only)
 | Chr9 mean MAPQ           | 36.4                                      |
 | Genome-wide mean depth   | not applicable (chr9 was the only reference) |
 
-Coverage Statistics (lab, chr9 only)
+Coverage Statistics for CherBrave3 (chromosome 9) from file: ```/lustre/isaac24/proj/UTK0505/saryal4/module3/02_minimap2/CherBrave3.coverage.txt```
 
 | Chr                            | Start | End (bp)   | Reads (alignments) | Covered bases | Coverage (%) | Mean depth | Mean base Q | Mean MAPQ |
 | ------------------------------ | ----- | ---------- | ------------------ | ------------- | ------------ | ---------- | ----------- | --------- |
 | **AppSpring_1.0.0_Hap1_Chr09** | 1     | 96,476,405 | 6,278,450          | 95,934,163    | 99.4380      | 181.9790   | 81.0        | 36.4      |
 
+Summary Statistics for Statistics on VCF for CherBrave3 (chromosome 9) from command
+
+```bash
+SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
+```
  Total  | DEL    | DUP | INS    | INV | TRA |
 | ------ | ------ | --- | ------ | --- | --- |
 | 30,095 | 15,608 | 529 | 13,754 | 204 | 0   |
@@ -288,6 +328,8 @@ Coverage Statistics (lab, chr9 only)
 | TRA     | 0      | 0.0%       |
 | **Total** | **30,095** | **100%** |
 
+Statistics on Structural variants size distribution for CherBrave3 (chromosome 9) were obatined from file: ```/lustre/isaac24/proj/UTK0505/saryal4/module3/03_cutesv/CherBrave3.vcf.stats.txt```
+
 SV size distribution
 
 | SV size       | DEL    | DUP | INV | INS    | TRA | Total  |
@@ -299,13 +341,91 @@ SV size distribution
 | 10000+ bp     | 666    | 87  | 67  | 61     | 0   | 881    |
 | **Total**     | **15,608** | **529** | **204** | **13,754** | **0** | **30,095** |
 
-From `test2` directory that holds all my analysis, here is the directory structure:
+Following statistics on Structural variants for CherBrave3 (chromosome 9) were obatined from file:```/lustre/isaac24/proj/UTK0505/saryal4/module3/03_cutesv/CherBrave3.vcf.stats.txt_CHR```
+SV counts per chromosome
+| Chr                            | DEL    | DUP | INV | INS    | TRA | Total  |
+| ------------------------------ | ------ | --- | --- | ------ | --- | ------ |
+| AppSpring_1.0.0_Hap1_Chr09 | 15,608 | 529 | 204 | 13,754 | 0   | 30,095 |
 
-> A table comparing chromosome 9 results from lab vs. whole-genome results
+## Directory
+Module3 folder holds all my analysis.
+
+```bash
+/lustre/isaac24/proj/UTK0505/saryal4/module3$ tree
+.
+├── 01_fastplong
+│   ├── AppSpring2.trimmed.fq.gz
+│   ├── AppSpring2.trimmed.html
+│   ├── CherBrave3.trimmed.fq.gz
+│   ├── CherBrave3.trimmed.html
+│   ├── fastplong.json
+│   ├── fastplong.qsh
+│   └── slurm-6583456.out
+├── 02_minimap2
+│   ├── AppSpring2.bam
+│   ├── AppSpring2.bam.bai
+│   ├── AppSpring2.coverage.txt
+│   ├── AppSpring2.stats.txt
+│   ├── CherBrave3.Chr9_12Mb.bam
+│   ├── CherBrave3.Chr9_12Mb.bam.bai
+│   ├── CherBrave3.bam
+│   ├── CherBrave3.bam.bai
+│   ├── CherBrave3.coverage.txt
+│   ├── CherBrave3.stats.txt
+│   ├── minimap2.qsh
+│   └── slurm-6583726.out
+├── 03_cutesv
+│   ├── AppSpring2.vcf
+│   ├── AppSpring2.vcf.stats.txt
+│   ├── AppSpring2.vcf.stats.txt_CHR
+│   ├── AppSpring2.vcf.stats.txtsupport
+│   ├── AppSpring2_workdir
+│   ├── CherBrave3.vcf
+│   ├── CherBrave3.vcf.stats.txt
+│   ├── CherBrave3.vcf.stats.txt_CHR
+│   ├── CherBrave3.vcf.stats.txtsupport
+│   ├── CherBrave3_workdir
+│   ├── cutesv.qsh
+│   └── slurm-6587910.out
+└── test_3
+    ├── 01_fastplong
+    │   ├── AppSpring2.trimmed.fq.gz
+    │   ├── AppSpring2.trimmed.html
+    │   ├── CherBrave3.trimmed.fq.gz
+    │   ├── CherBrave3.trimmed.html
+    │   ├── fastplong.json
+    │   ├── fastplong.qsh
+    │   └── slurm-6583456.out
+    ├── 02_minimap2
+    │   ├── AppSpring2.bam
+    │   ├── AppSpring2.bam.bai
+    │   ├── AppSpring2.coverage.txt
+    │   ├── AppSpring2.stats.txt
+    │   ├── CherBrave3.bam
+    │   ├── CherBrave3.bam.bai
+    │   ├── CherBrave3.coverage.txt
+    │   ├── CherBrave3.stats.txt
+    │   ├── minimap2_full.qsh
+    │   └── slurm-6588311.out
+    └── 03_cutesv
+        ├── AppSpring2.vcf
+        ├── AppSpring2_workdir
+        ├── CherBrave3.vcf
+        ├── CherBrave3.vcf.survivor.stats.txt
+        ├── CherBrave3.vcf.survivor.stats.txt_CHR
+        ├── CherBrave3.vcf.survivor.stats.txtsupport
+        ├── CherBrave3_workdir
+        ├── cutesv.qsh
+        └── slurm-6590998.out
+
+11 directories, 53 files
+```
+
+### A table comparing chromosome 9 results from lab vs. whole-genome results
 
 ## Comparison: Chromosome 9, lab (chr9-only reference) vs whole-genome reference
 
-### Mapping and coverage
+## Mapping and coverage
 
 | Metric                          | Lab (chr9 only) | Whole genome | Change        |
 | ------------------------------- | --------------- | ------------ | ------------- |
@@ -322,7 +442,7 @@ From `test2` directory that holds all my analysis, here is the directory structu
 | Chr9 breadth of coverage        | 99.44%          | 97.62%       | -1.8 pts      |
 | Chr9 mean MAPQ                  | 36.4            | 52.7         | +16.3         |
 
-### SV calls on chromosome 9 (cuteSV)
+## SV calls on chromosome 9 (cuteSV)
 
 | SV type   | Lab (chr9 only) | Whole genome (chr9 calls) | Change  |
 | --------- | --------------- | ------------------------- | ------- |
