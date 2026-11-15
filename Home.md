@@ -4,7 +4,7 @@ Your Name: - Somnath Aryal
 
 Server: - saryal4@login.isaac.utk.edu
 
-Repository URL: 
+Repository URL: https://github.com/saryal4-bit/EPP-2026-SV_calling/wiki
 
 ## Setup
 
@@ -43,8 +43,22 @@ test3_option1/
 
 Already completed and in lab reusing those trimmed files. 
 
+Files that I have in the directory /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/01_fastplong
+
+```bash
+01_fastplong
+│   ├── AppSpring2.trimmed.fq.gz
+│   ├── AppSpring2.trimmed.html
+│   ├── CherBrave3.trimmed.fq.gz
+│   ├── CherBrave3.trimmed.html
+│   ├── fastplong.json
+│   ├── fastplong.qsh
+│   └── slurm-6583456.out
+```
+
 ## Step 2: Mapping with Minimap2 using full reference genome
 
+In this case I used the full genome from reference directory to map the reads.
 ### Commands
 Making directories
 ```bash
@@ -95,6 +109,7 @@ done
 
 ```
 Mapping Statistics for CherBrave3
+
 | Metric | Value |
 |---|---|
 | Raw reads | 2,172,689 |
@@ -136,7 +151,6 @@ Coverage Statistics
 ### Commands
 ```bash
 nano cutesv.qsh
-
 ```
 ```bash
 
@@ -179,8 +193,6 @@ do
   --threads 8
 
 done
-
-
 ```
 
 
