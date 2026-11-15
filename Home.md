@@ -154,10 +154,13 @@ done
 ## Step 4: Statistics on VCF
 ### Commands
 
-
-
-## Step 6: Evaluation Against the Truth Set
-
+```bash
+SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
+```
+Processing: 77886
+Parsing done: 
+Tot     DEL     DUP     INS     INV     TRA
+77886   41156   174     33394   334     2828
 
 ## Directory structure
 
