@@ -303,6 +303,45 @@ From `test2` directory that holds all my analysis, here is the directory structu
 
 > A table comparing chromosome 9 results from lab vs. whole-genome results
 
+## Comparison: Chromosome 9, lab (chr9-only reference) vs whole-genome reference
+
+### Mapping and coverage
+
+| Metric                          | Lab (chr9 only) | Whole genome | Change        |
+| ------------------------------- | --------------- | ------------ | ------------- |
+| Reads mapped                    | 89.62%          | 99.91%       | +10.3 pts     |
+| Reads unmapped                  | 225,603         | 2,030        | -99%          |
+| Reads MQ0                       | 10,973          | 2,101        | -81%          |
+| Supplementary alignments        | 4,331,364       | 734,111      | -83%          |
+| Non-primary alignments          | 6,204,293       | 1,255,712    | -80%          |
+| Mismatches                      | 2,221,073,767   | 1,577,390,090| -29%          |
+| Error rate                      | 12.35%          | 4.92%        | -7.4 pts      |
+| Cigar-aligned / bases mapped    | 60.6%           | 99.3%        | +38.7 pts     |
+| Chr9 alignments                 | 6,278,450       | 221,022      | 28.4x fewer   |
+| Chr9 mean depth                 | 181.98x         | 25.61x       | 7.1x lower    |
+| Chr9 breadth of coverage        | 99.44%          | 97.62%       | -1.8 pts      |
+| Chr9 mean MAPQ                  | 36.4            | 52.7         | +16.3         |
+
+### SV calls on chromosome 9 (cuteSV)
+
+| SV type   | Lab (chr9 only) | Whole genome (chr9 calls) | Change  |
+| --------- | --------------- | ------------------------- | ------- |
+| DEL       | 15,608          | 3,349                     | -78.5%  |
+| INS       | 13,754          | 2,573                     | -81.3%  |
+| DUP       | 529             | 13                        | -97.5%  |
+| INV       | 204             | 19                        | -90.7%  |
+| TRA       | 0               | 84                        | new     |
+| **Total** | **30,095**      | **6,038**                 | **-80%**|
+
+## Reflection
+
+**Mapping red flags.** The lab chr9-only run looks bad next to the whole-genome run: error rate 12.35% vs 4.92%, mean MAPQ 36.4 vs 52.7, supplementary alignments 4.33 M vs 0.73 M, only 60.6% of mapped bases cigar-aligned vs 99.3%, and 10.4% of reads unmapped vs 0.09%. The biggest flag is chr9 depth of 182x vs 25.6x. One chromosome cannot carry 7x the genome average, so reads from other chromosomes were forced onto it.
+
+**SV calls.** Chr9 SV calls fell from 30,095 to 6,038 (-80%): DEL 15,608 to 3,349, INS 13,754 to 2,573, DUP 529 to 13, INV 204 to 19, while TRA rose from 0 to 84. Most lab calls were mismapping artifacts. DUP and INV, which rely on split alignments, collapsed the most, and TRA can only appear when other chromosomes are in the reference.
+
+**Partial references.** A partial reference is common for targeted gene regions, draft assemblies, or non-model organisms with incomplete genomes. In those cases this level of mismapping would likely produce false SVs and wrong conclusions, especially in repeat-rich or paralogous regions. I would add decoy sequences, filter by MAPQ, and check supplementary alignments.
+
+
 >Reflection (~150 words; no minimum, but answer all questions):
 Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the whole-genome run. Which stats are red flags now that you have something to compare them to? Cite the actual numbers.
 How many SV calls on chromosome 9 did we get in lab, and how many do you get on chromosome 9 when you map to the whole genome? Break the comparison down by SV type. How do you interpret the change?
