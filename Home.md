@@ -156,6 +156,7 @@ done
 
 ```bash
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
+bcftools stats CherBrave3.vcf > CherBrave3.vcf.stats.txt
 ```
 Processing: 77886
 Parsing done: 
