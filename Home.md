@@ -94,9 +94,42 @@ do
 done
 
 ```
-Mapping Statistics
-```bash
-```
+Mapping Statistics for CherBrave3
+| Metric | Value |
+|---|---|
+| Raw reads | 2,172,689 |
+| Reads mapped | 2,170,659 (99.91%) |
+| Reads unmapped | 2,030 (0.09%) |
+| Reads MQ0 | 2,101 |
+| Supplementary alignments | 734,111 |
+| Non-primary alignments | 1,255,712 |
+| Bases mapped | 32,277,981,506 |
+| Bases mapped (cigar) | 32,050,847,037 (99.3% of bases mapped) |
+| Mismatches | 1,577,390,090 |
+| Error rate | 4.92% |
+| Average read length | 14,866 bp |
+| Average base quality | 80.7 |
+| Chr9 alignments | 221,022 |
+| Chr9 mean depth | 25.61x |
+| Chr9 breadth of coverage | 97.62% |
+| Chr9 mean MAPQ | 52.7 |
+| Genome-wide mean depth | about 26x (24.7x to 28.4x per chromosome) |
+
+Coverage Statistics
+
+| Chr | Start | End (bp) | Reads (alignments) | Covered bases | Coverage (%) | Mean depth | Mean base Q | Mean MAPQ |
+|---|---|---|---|---|---|---|---|---|
+| AppSpring_1.0.0_Hap1_Chr01 | 1 | 123,763,987 | 283,693 | 115,420,378 | 93.2585 | 24.9907 | 80.8 | 52.3 |
+| AppSpring_1.0.0_Hap1_Chr02 | 1 | 114,982,199 | 260,235 | 110,610,969 | 96.1983 | 25.4969 | 80.8 | 52.3 |
+| AppSpring_1.0.0_Hap1_Chr03 | 1 | 99,349,575 | 224,658 | 96,316,926 | 96.9475 | 25.3859 | 80.8 | 51.4 |
+| AppSpring_1.0.0_Hap1_Chr04 | 1 | 106,839,336 | 248,741 | 102,173,835 | 95.6332 | 25.2717 | 80.8 | 52.0 |
+| AppSpring_1.0.0_Hap1_Chr05 | 1 | 118,921,384 | 278,703 | 117,589,625 | 98.8801 | 26.5239 | 80.8 | 52.7 |
+| AppSpring_1.0.0_Hap1_Chr06 | 1 | 110,187,965 | 251,252 | 106,749,502 | 96.8795 | 25.3980 | 80.8 | 51.8 |
+| AppSpring_1.0.0_Hap1_Chr07 | 1 | 91,384,834 | 230,855 | 85,143,828 | 93.1706 | 24.7469 | 80.7 | 52.6 |
+| AppSpring_1.0.0_Hap1_Chr08 | 1 | 100,977,634 | 231,222 | 97,139,688 | 96.1992 | 25.5635 | 80.9 | 52.7 |
+| **AppSpring_1.0.0_Hap1_Chr09** | 1 | 96,476,405 | 221,022 | 94,180,792 | 97.6205 | 25.6090 | 80.8 | 52.7 |
+| AppSpring_1.0.0_Hap1_Chr10 | 1 | 117,696,505 | 274,958 | 115,818,088 | 98.4040 | 26.6288 | 80.8 | 52.0 |
+| AppSpring_1.0.0_Hap1_Chr11 | 1 | 140,745,758 | 399,431 | 137,250,725 | 97.5168 | 28.3680 | 80.8 | 53.8 |
 
 ## Step 3: Calling structural variants with cuteSV.
 
@@ -158,12 +191,22 @@ done
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
 bcftools stats CherBrave3.vcf > CherBrave3.vcf.stats.txt
 ```
-Processing: 77886
-Parsing done: 
-Tot     DEL     DUP     INS     INV     TRA
-77886   41156   174     33394   334     2828
 
-## Directory structure
+| Total | DEL | DUP | INS | INV | TRA |
+|---|---|---|---|---|---|
+| 77,886 | 41,156 | 174 | 33,394 | 334 | 2,828 |
+
+| SV type | Count | % of total |
+|---|---|---|
+| DEL | 41,156 | 52.8% |
+| INS | 33,394 | 42.9% |
+| TRA | 2,828 | 3.6% |
+| INV | 334 | 0.4% |
+| DUP | 174 | 0.2% |
+
+
+## Statistics from lab, Chromosome 9
+
 
 From `test2` directory that holds all my analysis, here is the directory structure:
 
