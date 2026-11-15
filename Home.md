@@ -188,25 +188,104 @@ done
 ### Commands
 
 ```bash
-SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
-bcftools stats CherBrave3.vcf > CherBrave3.vcf.stats.txt
+SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.survivor.stats.txt
 ```
+File: `<VCF_DIR>/CherBrave3.vcf.survivor.stats.txt`
 
-| Total | DEL | DUP | INS | INV | TRA |
-|---|---|---|---|---|---|
+| Total  | DEL    | DUP | INS    | INV | TRA   |
+| ------ | ------ | --- | ------ | --- | ----- |
 | 77,886 | 41,156 | 174 | 33,394 | 334 | 2,828 |
 
-| SV type | Count | % of total |
-|---|---|---|
-| DEL | 41,156 | 52.8% |
-| INS | 33,394 | 42.9% |
-| TRA | 2,828 | 3.6% |
-| INV | 334 | 0.4% |
-| DUP | 174 | 0.2% |
+| SV type | Count  | % of total |
+| ------- | ------ | ---------- |
+| DEL     | 41,156 | 52.8%      |
+| INS     | 33,394 | 42.9%      |
+| TRA     | 2,828  | 3.6%       |
+| INV     | 334    | 0.4%       |
+| DUP     | 174    | 0.2%       |
+| **Total** | **77,886** | **100%** |
 
+SV size distribution
+
+| SV size       | DEL    | DUP | INV | INS    | TRA   | Total  |
+| ------------- | ------ | --- | --- | ------ | ----- | ------ |
+| 0-50 bp       | 14,986 | 0   | 0   | 12,933 | 2,828 | 30,747 |
+| 50-100 bp     | 9,232  | 0   | 0   | 8,181  | 0     | 17,413 |
+| 100-1000 bp   | 9,570  | 8   | 103 | 8,405  | 0     | 18,086 |
+| 1000-10000 bp | 5,589  | 79  | 97  | 3,731  | 0     | 9,496  |
+| 10000+ bp     | 1,779  | 87  | 134 | 144    | 0     | 2,144  |
+| **Total**     | **41,156** | **174** | **334** | **33,394** | **2,828** | **77,886** |
+
+SV counts per chromosome
+
+| Chr   | DEL    | DUP | INV | INS    | TRA   | Total  |
+| ----- | ------ | --- | --- | ------ | ----- | ------ |
+| Chr01 | 3,729  | 19  | 23  | 3,158  | 646   | 7,575  |
+| Chr02 | 3,996  | 7   | 31  | 3,146  | 507   | 7,687  |
+| Chr03 | 3,403  | 12  | 32  | 2,671  | 307   | 6,425  |
+| Chr04 | 3,825  | 17  | 47  | 3,140  | 342   | 7,371  |
+| Chr05 | 3,808  | 10  | 29  | 3,078  | 294   | 7,219  |
+| Chr06 | 3,714  | 12  | 26  | 3,038  | 238   | 7,028  |
+| Chr07 | 3,095  | 20  | 33  | 2,381  | 197   | 5,726  |
+| Chr08 | 3,782  | 24  | 30  | 3,117  | 161   | 7,114  |
+| **Chr09** | **3,349** | **13** | **19** | **2,573** | **84** | **6,038** |
+| Chr10 | 3,684  | 13  | 29  | 3,028  | 52    | 6,806  |
+| Chr11 | 4,771  | 27  | 35  | 4,064  | 0     | 8,897  |
+| **Total** | **41,156** | **174** | **334** | **33,394** | **2,828** | **77,886** |
 
 ## Statistics from lab, Chromosome 9
 
+Mapping Statistics for CherBrave3 (lab, chr9 only)
+
+| Metric                   | Value                                     |
+| ------------------------ | ----------------------------------------- |
+| Raw reads                | 2,172,689                                 |
+| Reads mapped             | 1,947,086 (89.62%)                        |
+| Reads unmapped           | 225,603 (10.38%)                          |
+| Reads MQ0                | 10,973                                    |
+| Supplementary alignments | 4,331,364                                 |
+| Non-primary alignments   | 6,204,293                                 |
+| Bases mapped             | 29,656,007,719                            |
+| Bases mapped (cigar)     | 17,978,443,922 (60.6% of bases mapped)    |
+| Mismatches               | 2,221,073,767                             |
+| Error rate               | 12.35%                                    |
+| Average read length      | 14,866 bp                                 |
+| Average base quality     | 80.7                                      |
+| Chr9 alignments          | 6,278,450                                 |
+| Chr9 mean depth          | 181.98x                                   |
+| Chr9 breadth of coverage | 99.44%                                    |
+| Chr9 mean MAPQ           | 36.4                                      |
+| Genome-wide mean depth   | not applicable (chr9 was the only reference) |
+
+Coverage Statistics (lab, chr9 only)
+
+| Chr                            | Start | End (bp)   | Reads (alignments) | Covered bases | Coverage (%) | Mean depth | Mean base Q | Mean MAPQ |
+| ------------------------------ | ----- | ---------- | ------------------ | ------------- | ------------ | ---------- | ----------- | --------- |
+| **AppSpring_1.0.0_Hap1_Chr09** | 1     | 96,476,405 | 6,278,450          | 95,934,163    | 99.4380      | 181.9790   | 81.0        | 36.4      |
+
+ Total  | DEL    | DUP | INS    | INV | TRA |
+| ------ | ------ | --- | ------ | --- | --- |
+| 30,095 | 15,608 | 529 | 13,754 | 204 | 0   |
+
+| SV type | Count  | % of total |
+| ------- | ------ | ---------- |
+| DEL     | 15,608 | 51.9%      |
+| INS     | 13,754 | 45.7%      |
+| DUP     | 529    | 1.8%       |
+| INV     | 204    | 0.7%       |
+| TRA     | 0      | 0.0%       |
+| **Total** | **30,095** | **100%** |
+
+SV size distribution
+
+| SV size       | DEL    | DUP | INV | INS    | TRA | Total  |
+| ------------- | ------ | --- | --- | ------ | --- | ------ |
+| 0-50 bp       | 3,892  | 0   | 3   | 3,836  | 0   | 7,731  |
+| 50-100 bp     | 3,110  | 0   | 4   | 3,030  | 0   | 6,144  |
+| 100-1000 bp   | 5,529  | 104 | 57  | 4,115  | 0   | 9,805  |
+| 1000-10000 bp | 2,411  | 338 | 73  | 2,712  | 0   | 5,534  |
+| 10000+ bp     | 666    | 87  | 67  | 61     | 0   | 881    |
+| **Total**     | **15,608** | **529** | **204** | **13,754** | **0** | **30,095** |
 
 From `test2` directory that holds all my analysis, here is the directory structure:
 
