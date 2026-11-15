@@ -289,8 +289,6 @@ SV size distribution
 
 From `test2` directory that holds all my analysis, here is the directory structure:
 
-```
-
 > A table comparing chromosome 9 results from lab vs. whole-genome results
 
 >Reflection (~150 words; no minimum, but answer all questions):
