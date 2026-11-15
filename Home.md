@@ -45,7 +45,7 @@ Already completed and in lab reusing those trimmed files. Copying the files from
 
 ```bash
 
-cp /lustre/isaac24/proj/UTK0505/saryal4/module3/01_fastplong /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3
+cp -r /lustre/isaac24/proj/UTK0505/saryal4/module3/01_fastplong /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3
 01_fastplong
 │   ├── AppSpring2.trimmed.fq.gz
 │   ├── AppSpring2.trimmed.html
@@ -83,18 +83,17 @@ fastplong \
   --out CherBrave3.trimmed.fq.gz \
   --html CherBrave3.trimmed.html \
   --thread 10
-
 ```
 
 ## Step 2: Mapping with Minimap2 using full reference genome
 The trimmed sequences were used to map against full reference genome using minimap2.
 ### Commands
-Making directories
+Creating sbatch file for running minimap2
 ```bash
 cd /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/02_minimap2
-nano minimap2_full
+nano minimap2_full.qsh
 ```
-sbatch file for slurm
+Code from sbatch file for slurm
 ```bash
 #!/bin/bash
 #SBATCH --job-name minimap2
@@ -135,8 +134,25 @@ do
   samtools stats $SAMPLE.bam > $SAMPLE.stats.txt
   samtools coverage $SAMPLE.bam > $SAMPLE.coverage.txt
 done
-
 ```
+Running sbatch file
+```bash
+sbatch minimap2_full.qsh
+```
+Job ID: 6588311
+Cluster: isaac
+User/Group: saryal4/tug2106
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 17
+CPU Utilized: 1-04:31:38
+CPU Efficiency: 36.74% of 3-05:38:51 core-walltime
+Job Wall-clock time: 04:34:03
+Memory Utilized: 51.53 GB
+Memory Efficiency: 85.88% of 60.00 GB (60.00 GB/node)
+
+## Step 3: Mapping Statistics
+
 Mapping Statistics for CherBrave3 obtained from file ```/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/02_minimap2/CherBrave3.stats.txt```
 
 | Metric | Value |
@@ -175,7 +191,7 @@ Coverage Statistics for CherBrave3 obtained from file ```/lustre/isaac24/proj/UT
 | AppSpring_1.0.0_Hap1_Chr10 | 1 | 117,696,505 | 274,958 | 115,818,088 | 98.4040 | 26.6288 | 80.8 | 52.0 |
 | AppSpring_1.0.0_Hap1_Chr11 | 1 | 140,745,758 | 399,431 | 137,250,725 | 97.5168 | 28.3680 | 80.8 | 53.8 |
 
-## Step 3: Calling structural variants with cuteSV.
+## Step 4: Calling structural variants with cuteSV.
 
 Used cuteSV in the bam file obtained from the previous step to call the structural variants.
 ### Commands
@@ -221,15 +237,30 @@ do
   --diff_ratio_merging_DEL 0.5 \
   --genotype \
   --threads 8
-
 done
 ```
+Running sbatch file
+```bash
+sbatch sbatch cutesv.qsh
+```
+Job ID: 6590998
+Cluster: isaac
+User/Group: saryal4/tug2106
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 16
+CPU Utilized: 00:03:52
+CPU Efficiency: 9.48% of 00:40:48 core-walltime
+Job Wall-clock time: 00:02:33
+Memory Utilized: 2.19 GB
+Memory Efficiency: 3.69% of 59.38 GB (3.71 GB/core)
 
-## Step 4: Statistics on VCF
+## Step 5: Statistics on VCF
 ### Commands
 Statistics from variant calling file from previous step was obtained using SURVIVOR
 
 ```bash
+cd /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/03_cutesv
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.survivor.stats.txt
 ```
 Following summary statistics on Structural variants were obatined after running above code.
@@ -279,7 +310,7 @@ SV counts per chromosome
 | **Total** | **41,156** | **174** | **334** | **33,394** | **2,828** | **77,886** |
 
 
-## Statistics from chromosome 9 results from lab
+## Step 6: Statistics from chromosome 9 results from lab
 To compare the statistics from chromosome 9 results from lab and results from whole-genome, first i am listing following stats from files which were generated during lab. 
 
 Mapping Statistics for CherBrave3 (chromosome 9) from file ```/lustre/isaac24/proj/UTK0505/saryal4/module3/02_minimap2/CherBrave3.stats.txt```
@@ -347,7 +378,7 @@ SV counts per chromosome
 | ------------------------------ | ------ | --- | --- | ------ | --- | ------ |
 | AppSpring_1.0.0_Hap1_Chr09 | 15,608 | 529 | 204 | 13,754 | 0   | 30,095 |
 
-## Directory
+## Step 7: Directory
 Module3 folder holds all my analysis.
 
 ```bash
@@ -421,7 +452,7 @@ Module3 folder holds all my analysis.
 11 directories, 53 files
 ```
 
-### A table comparing chromosome 9 results from lab vs. whole-genome results
+## Step 8: A table comparing chromosome 9 results from lab vs. whole-genome results
 
 ## Comparison: Chromosome 9, lab (chr9-only reference) vs whole-genome reference
 
@@ -453,7 +484,7 @@ Module3 folder holds all my analysis.
 | TRA       | 0               | 84                        | new     |
 | **Total** | **30,095**      | **6,038**                 | **-80%**|
 
-## Reflection
+## Step 9 Reflection
 
 **Mapping red flags.** The lab chr9-only run looks bad next to the whole-genome run: error rate 12.35% vs 4.92%, mean MAPQ 36.4 vs 52.7, supplementary alignments 4.33 M vs 0.73 M, only 60.6% of mapped bases cigar-aligned vs 99.3%, and 10.4% of reads unmapped vs 0.09%. The biggest flag is chr9 depth of 182x vs 25.6x. One chromosome cannot carry 7x the genome average, so reads from other chromosomes were forced onto it.
 
