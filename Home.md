@@ -309,6 +309,45 @@ SV counts per chromosome
 | Chr11 | 4,771  | 27  | 35  | 4,064  | 0     | 8,897  |
 | **Total** | **41,156** | **174** | **334** | **33,394** | **2,828** | **77,886** |
 
+*BCF Tools** Statistics
+
+ile: `/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/03_cutesv/CherBrave3.vcf.bcftools.stats.txt`
+
+Summary numbers
+
+| Metric                         | Value  |
+| ------------------------------ | ------ |
+| Samples                        | 1      |
+| Number of records              | 77,886 |
+| No-ALTs                        | 0      |
+| SNPs                           | 0      |
+| MNPs                           | 0      |
+| Indels (DEL + INS)             | 74,550 |
+| Others (DUP + INV)             | 508    |
+| Multiallelic sites             | 0      |
+| Ts/Tv                          | 0.00 (no SNPs) |
+
+Indel size distribution (bcftools IDD, SV length in bp)
+
+| Size (bp)     | DEL    | INS    |
+| ------------- | ------ | ------ |
+| 30-39         | 9,747  | 8,400  |
+| 40-49         | 5,239  | 4,533  |
+| 50-59         | 3,196  | 2,728  |
+| 60 and larger | 22,974 | 17,733 |
+| **Total**     | **41,156** | **33,394** |
+
+QUAL distribution (indel records, n = 74,550)
+
+| Metric                    | Value                         |
+| ------------------------- | ----------------------------- |
+| Min / 25th / median / 75th / max | 0.0 / 55.8 / 95.5 / 219.5 / 954.2 |
+| QUAL >= 1                 | 73,060 (98.0%)                |
+| QUAL >= 10                | 71,735 (96.2%)                |
+| QUAL >= 20                | 70,238 (94.2%)                |
+| QUAL >= 30                | 68,071 (91.3%)                |
+| QUAL >= 50                | 59,272 (79.5%)                |
+
 
 ## Step 6: Statistics from chromosome 9 results from lab
 To compare the statistics from chromosome 9 results from lab and results from whole-genome, first i am listing following stats from files which were generated during lab. 
@@ -377,6 +416,49 @@ SV counts per chromosome
 | Chr                            | DEL    | DUP | INV | INS    | TRA | Total  |
 | ------------------------------ | ------ | --- | --- | ------ | --- | ------ |
 | AppSpring_1.0.0_Hap1_Chr09 | 15,608 | 529 | 204 | 13,754 | 0   | 30,095 |
+
+
+**BCF Tools** Statistics for Chr09
+
+## bcftools stats: Chr09 in class (lab, chr9-only reference)
+
+File: `/lustre/isaac24/proj/UTK0505/saryal4/module3/03_cutesv/CherBrave3.vcf.bcftools.stats.txt`
+
+Summary numbers
+
+| Metric                         | Value  |
+| ------------------------------ | ------ |
+| Samples                        | 1      |
+| Number of records              | 30,095 |
+| No-ALTs                        | 0      |
+| SNPs                           | 0      |
+| MNPs                           | 0      |
+| Indels (DEL + INS)             | 29,362 |
+| Others (DUP + INV)             | 733    |
+| Multiallelic sites             | 0      |
+| Ts/Tv                          | 0.00 (no SNPs) |
+
+Indel size distribution (bcftools IDD, SV length in bp)
+
+| Size (bp)     | DEL    | INS    |
+| ------------- | ------ | ------ |
+| 30-39         | 2,339  | 2,354  |
+| 40-49         | 1,553  | 1,482  |
+| 50-59         | 996    | 978    |
+| 60 and larger | 10,720 | 8,940  |
+| **Total**     | **15,608** | **13,754** |
+
+QUAL distribution (indel records, n = 29,362)
+
+| Metric                    | Value                         |
+| ------------------------- | ----------------------------- |
+| Min / 25th / median / 75th / max | 0.0 / 0.0 / 76.0 / 353.2 / 954.2 |
+| QUAL >= 1                 | 20,683 (70.4%)                |
+| QUAL >= 10                | 19,550 (66.6%)                |
+| QUAL >= 20                | 18,806 (64.0%)                |
+| QUAL >= 30                | 18,055 (61.5%)                |
+| QUAL >= 50                | 16,528 (56.3%)                |
+
 
 ## Step 7: Directory
 Module3 folder holds all my analysis.
