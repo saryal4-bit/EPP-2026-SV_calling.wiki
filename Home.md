@@ -262,6 +262,7 @@ Statistics from variant calling file from previous step was obtained using SURVI
 ```bash
 cd /lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/03_cutesv
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.survivor.stats.txt
+bcftools stats CherBrave3.vcf > CherBrave3.vcf.bcftools.stats.txt
 ```
 Following summary statistics on Structural variants were obatined after running above code.
 
@@ -309,9 +310,9 @@ SV counts per chromosome
 | Chr11 | 4,771  | 27  | 35  | 4,064  | 0     | 8,897  |
 | **Total** | **41,156** | **174** | **334** | **33,394** | **2,828** | **77,886** |
 
-*BCF Tools** Statistics
+BCF Tools Statistics
 
-ile: `/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/03_cutesv/CherBrave3.vcf.bcftools.stats.txt`
+File: `/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/03_cutesv/CherBrave3.vcf.bcftools.stats.txt`
 
 Summary numbers
 
@@ -384,6 +385,7 @@ Summary Statistics for Statistics on VCF for CherBrave3 (chromosome 9) from comm
 
 ```bash
 SURVIVOR stats CherBrave3.vcf -1 -1 -1 CherBrave3.vcf.stats.txt
+bcftools stats CherBrave3.vcf > CherBrave3.vcf.bcftools.stats.txt
 ```
  Total  | DEL    | DUP | INS    | INV | TRA |
 | ------ | ------ | --- | ------ | --- | --- |
@@ -418,9 +420,7 @@ SV counts per chromosome
 | AppSpring_1.0.0_Hap1_Chr09 | 15,608 | 529 | 204 | 13,754 | 0   | 30,095 |
 
 
-**BCF Tools** Statistics for Chr09
-
-## bcftools stats: Chr09 in class (lab, chr9-only reference)
+BCF Tools Statistics for Chr09
 
 File: `/lustre/isaac24/proj/UTK0505/saryal4/module3/03_cutesv/CherBrave3.vcf.bcftools.stats.txt`
 
@@ -568,14 +568,19 @@ Module3 folder holds all my analysis.
 
 ## Step 9 Reflection
 
-**Mapping red flags.** The lab chr9-only run looks bad next to the whole-genome run: error rate 12.35% vs 4.92%, mean MAPQ 36.4 vs 52.7, supplementary alignments 4.33 M vs 0.73 M, only 60.6% of mapped bases cigar-aligned vs 99.3%, and 10.4% of reads unmapped vs 0.09%. The biggest flag is chr9 depth of 182x vs 25.6x. One chromosome cannot carry 7x the genome average, so reads from other chromosomes were forced onto it.
 
-**SV calls.** Chr9 SV calls fell from 30,095 to 6,038 (-80%): DEL 15,608 to 3,349, INS 13,754 to 2,573, DUP 529 to 13, INV 204 to 19, while TRA rose from 0 to 84. Most lab calls were mismapping artifacts. DUP and INV, which rely on split alignments, collapsed the most, and TRA can only appear when other chromosomes are in the reference.
-
-**Partial references.** A partial reference is common for targeted gene regions, draft assemblies, or non-model organisms with incomplete genomes. In those cases this level of mismapping would likely produce false SVs and wrong conclusions, especially in repeat-rich or paralogous regions. I would add decoy sequences, filter by MAPQ, and check supplementary alignments.
 
 
 >Reflection (~150 words; no minimum, but answer all questions):
 Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the whole-genome run. Which stats are red flags now that you have something to compare them to? Cite the actual numbers.
+The lab chromosome 9 only run have mapping statistics like error rate 12.35%, mean MAPQ 36.4, supplementary alignments 4,331,364 which are far worse than whole genome mapping statistics as shown in above table. I can see the depth in chromosome 9 mapping is 182x whereas the whole genome mappin have 25.6x. This means in the chromosome 9 only mapping, the reads were forced to align only to chromosome 9 whereas in the whole genome they were mapped to different part of genome which seems more plausible. 
+
 How many SV calls on chromosome 9 did we get in lab, and how many do you get on chromosome 9 when you map to the whole genome? Break the comparison down by SV type. How do you interpret the change?
+
+**SV calls.** Chr9 SV calls fell from 30,095 to 6,038 (-80%): DEL 15,608 to 3,349, INS 13,754 to 2,573, DUP 529 to 13, INV 204 to 19, while TRA rose from 0 to 84. Most lab calls were mismapping artifacts. DUP and INV, which rely on split alignments, collapsed the most, and TRA can only appear when other chromosomes are in the reference.
+
+
 This result is surprising. We normally map long reads to a complete reference, but can you think of a situation where you would only have a partial reference? Would this level of mismapping lead you to an incorrect conclusion in that situation? There is no single right answer — give a well-reasoned perspective.
+
+
+**Partial references.** A partial reference is common for targeted gene regions, draft assemblies, or non-model organisms with incomplete genomes. In those cases this level of mismapping would likely produce false SVs and wrong conclusions, especially in repeat-rich or paralogous regions. I would add decoy sequences, filter by MAPQ, and check supplementary alignments.
