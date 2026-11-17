@@ -569,12 +569,8 @@ Module3 folder holds all my analysis.
 | TRA       | 0               | 84                        |
 | **Total** | **30,095**      | **6,038**                 | 
 
-## Step 9 Reflection
+## Step 9 Reflection (~150 words; no minimum, but answer all questions):
 
-
-
-
->Reflection (~150 words; no minimum, but answer all questions):
 #Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the whole-genome run. Which stats are red flags now that you have something to compare them to? Cite the actual numbers.
 
 The lab chromosome 9-only run had an error rate of 12.35%, a mean MAPQ of 36.4, and 4,331,364 supplementary alignments. These are far worse than the whole-genome run’s 4.92%, 52.7, and 734,111, respectively, as shown in the table above. I can also see that the depth on chromosome 9 was 182x, whereas the whole-genome mapping had 25.6x. This means that in the chromosome 9-only mapping, the reads were forced to align only to chromosome 9, whereas in the whole-genome mapping they were mapped to different parts of the genome, which seems more plausible.
