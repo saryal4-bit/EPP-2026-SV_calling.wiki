@@ -173,7 +173,7 @@ Mapping Statistics for CherBrave3 obtained from file ```/lustre/isaac24/proj/UTK
 | Chr9 mean depth | 25.61x |
 | Chr9 breadth of coverage | 97.62% |
 | Chr9 mean MAPQ | 52.7 |
-| Genome-wide mean depth | about 26x (24.7x to 28.4x per chromosome) |
+
 
 Coverage Statistics for CherBrave3 obtained from file ```/lustre/isaac24/proj/UTK0505/saryal4/module3/test_3/02_minimap2/CherBrave3.coverage.txt```
 
@@ -373,7 +373,7 @@ Mapping Statistics for CherBrave3 (chromosome 9) from file ```/lustre/isaac24/pr
 | Chr9 mean depth          | 181.98x                                   |
 | Chr9 breadth of coverage | 99.44%                                    |
 | Chr9 mean MAPQ           | 36.4                                      |
-| Genome-wide mean depth   | not applicable (chr9 was the only reference) |
+
 
 Coverage Statistics for CherBrave3 (chromosome 9) from file: ```/lustre/isaac24/proj/UTK0505/saryal4/module3/02_minimap2/CherBrave3.coverage.txt```
 
@@ -571,7 +571,7 @@ Module3 folder holds all my analysis.
 
 ## Step 9 Reflection (~150 words; no minimum, but answer all questions):
 
-#Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the whole-genome run. Which stats are red flags now that you have something to compare them to? Cite the actual numbers.
+**Compare your minimap2 mapping stats from the lab (chromosome 9 only) against the whole-genome run. Which stats are red flags now that you have something to compare them to? Cite the actual numbers.**
 
 The lab chromosome 9-only run had an error rate of 12.35%, a mean MAPQ of 36.4, and 4,331,364 supplementary alignments. These are far worse than the whole-genome run’s 4.92%, 52.7, and 734,111, respectively, as shown in the table above. I can also see that the depth on chromosome 9 was 182x, whereas the whole-genome mapping had 25.6x. This means that in the chromosome 9-only mapping, the reads were forced to align only to chromosome 9, whereas in the whole-genome mapping they were mapped to different parts of the genome, which seems more plausible.
 
